@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "servings": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000
+    },
+    "batch_outputs": {
+      "minItems": 1,
+      "maxItems": 40,
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 1000000
+      }
+    },
+    "ingredients": {
+      "maxItems": 150,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "base_grams": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000000
+          },
+          "purchase_grams": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 100000000
+          }
+        },
+        "required": [
+          "id",
+          "base_grams",
+          "purchase_grams"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "servings",
+    "batch_outputs",
+    "ingredients"
+  ],
+  "additionalProperties": false
+}

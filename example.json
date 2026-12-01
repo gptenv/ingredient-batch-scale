@@ -1,0 +1,31 @@
+{
+  "request": {
+    "servings": 10,
+    "batch_outputs": [
+      15,
+      5
+    ],
+    "ingredients": [
+      {
+        "id": "flour",
+        "base_grams": 400,
+        "purchase_grams": 500
+      }
+    ]
+  },
+  "result": {
+    "total_servings": 20,
+    "ingredients": [
+      {
+        "id": "flour",
+        "batch_grams": [
+          600,
+          200
+        ],
+        "needed_grams": 800,
+        "purchase_units": 2,
+        "unused_grams": 200
+      }
+    ]
+  }
+}
